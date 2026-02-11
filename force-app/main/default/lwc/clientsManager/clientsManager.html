@@ -1,0 +1,61 @@
+<template>
+    <lightning-card title="Clients">
+<!-- HEADER ACTION -->
+        <div class="slds-p-around_small slds-border_bottom">
+            <lightning-button
+                label="New Client"
+                variant="brand"
+                onclick={openCreateModal}>
+            </lightning-button>
+        </div>
+
+        <!-- SEARCH -->
+        <div class="slds-p-around_small slds-grid slds-gutters">
+            <div class="slds-col">
+                <lightning-input
+                    type="search"
+                    label="Search Clients"
+                    placeholder="Search clients..."
+                    onchange={handleSearch}>
+                </lightning-input>
+            </div>
+        </div>
+
+        <lightning-datatable
+            key-field="Id"
+            data={clients}
+            columns={columns}
+            onrowaction={handleRowAction}
+            hide-checkbox-column>
+        </lightning-datatable>
+
+        <template if:true={showModal}>
+            <section class="slds-modal slds-fade-in-open">
+                <div class="slds-modal__container">
+                    <header class="slds-modal__header">
+                        <h2>{modalTitle}</h2>
+                    </header>
+
+                    <div class="slds-modal__content slds-p-around_medium">
+                        <lightning-record-edit-form
+                            object-api-name="Account"
+                            record-id={recordId}
+                            onsuccess={handleSuccess}>
+
+                            <lightning-input-field field-name="Name"></lightning-input-field>
+                            <lightning-input-field field-name="Industry"></lightning-input-field>
+                            <lightning-input-field field-name="Phone"></lightning-input-field>
+                            <lightning-input-field field-name="Website"></lightning-input-field>
+
+                            <div class="slds-m-top_medium">
+                                <lightning-button type="submit" variant="brand" label="Save"></lightning-button>
+                                <lightning-button label="Cancel" onclick={closeModal}></lightning-button>
+                            </div>
+                        </lightning-record-edit-form>
+                    </div>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </template>
+    </lightning-card>
+</template>

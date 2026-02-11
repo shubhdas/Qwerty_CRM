@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningMessageChannel xmlns="http://soap.sforce.com/2006/04/metadata">
+    <masterLabel>Project Update</masterLabel>
+    <isExposed>true</isExposed>
+    <description>Channel to communicate project updates between unrelated components.</description>
+    <lightningMessageFields>
+        <fieldName>message</fieldName>
+        <description>Text message content</description>
+    </lightningMessageFields>
+    <lightningMessageFields>
+        <fieldName>projectId</fieldName>
+        <description>The ID of the project</description>
+    </lightningMessageFields>
+</LightningMessageChannel>

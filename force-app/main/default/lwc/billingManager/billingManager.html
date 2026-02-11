@@ -1,0 +1,91 @@
+<template>
+<lightning-card title="Billing">
+    <!-- HEADER -->
+    <div class="slds-p-around_small slds-border_bottom">
+        <lightning-button
+            label="New Bill"
+            variant="brand"
+            onclick={openCreateModal}>
+        </lightning-button>
+    </div>
+
+    <!-- SEARCH -->
+    <div class="slds-p-around_small slds-grid slds-gutters">
+        <div class="slds-col">
+            <lightning-input
+                type="search"
+                label="Search Billing"
+                placeholder="Search billing records..."
+                onchange={handleSearch}>
+            </lightning-input>
+        </div>
+    </div>
+
+    <!-- TABLE -->
+    <lightning-datatable
+        key-field="Id"
+        data={billings}
+        columns={columns}
+        onrowaction={handleRowAction}
+        hide-checkbox-column>
+    </lightning-datatable>
+
+    <!-- MODAL -->
+    <template if:true={showModal}>
+        <section
+            role="dialog"
+            tabindex="-1"
+            class="slds-modal slds-fade-in-open"
+            aria-modal="true">
+
+            <div class="slds-modal__container">
+                <header class="slds-modal__header">
+                    <h2 class="slds-text-heading_medium">
+                        {modalTitle}
+                    </h2>
+                </header>
+
+                <div class="slds-modal__content slds-p-around_medium">
+                    <!-- === PURANA FORM (COMMENTED OUT) === -->
+                    <!--
+                        <lightning-record-edit-form
+                            object-api-name="Billing__c"
+                            record-id={recordId}
+                            onsuccess={handleSuccess}>
+    
+                            <lightning-input-field field-name="Name"></lightning-input-field>
+                            <lightning-input-field field-name="Client__c"></lightning-input-field>
+                            <lightning-input-field field-name="Amount__c"></lightning-input-field>
+                            <lightning-input-field field-name="Status__c"></lightning-input-field>
+                            <lightning-input-field field-name="Billing_Date__c"></lightning-input-field>
+    
+                            <div class="slds-m-top_medium slds-grid slds-grid_align-end">
+                                <lightning-button
+                                    type="submit"
+                                    variant="brand"
+                                    label="Save">
+                                </lightning-button>
+    
+                                <lightning-button
+                                    label="Cancel"
+                                    class="slds-m-left_small"
+                                    onclick={closeModal}>
+                                </lightning-button>
+                            </div>
+                        </lightning-record-edit-form>
+                    -->
+                    
+                    <!-- === NEW FLOW COMPONENT === -->
+                    <!-- Apna Sahi Flow API Name yahan likhein -->
+                    <lightning-flow
+                        flow-api-name="Project_Completion_Automation"
+                        onstatuschange={handleFlowStatusChange}>
+                    </lightning-flow>
+                </div>
+            </div>
+        </section>
+
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+</lightning-card>
+</template>

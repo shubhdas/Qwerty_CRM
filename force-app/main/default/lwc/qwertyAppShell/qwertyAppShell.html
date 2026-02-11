@@ -1,0 +1,39 @@
+<template>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <h2 class="logo">Qwerty CRM</h2>
+
+            <ul class="nav">
+                <li class={leadsClass} onclick={openLeads}>Leads</li>
+                <li class={clientsClass} onclick={openClients}>Clients</li>
+                <li class={campaignsClass} onclick={openCampaigns}>Campaigns</li>
+                <li class={projectsClass} onclick={openProjects}>Projects</li>
+                <li class={billingClass} onclick={openBilling}>Billing</li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="content">
+            <template if:true={isLeads}>
+                <c-leads-manager></c-leads-manager>
+            </template>
+
+            <template if:true={isClients}>
+                <c-clients-manager></c-clients-manager>
+            </template>
+
+            <template if:true={isCampaigns}>
+                <c-campaigns-manager></c-campaigns-manager>
+            </template>
+
+            <template if:true={isProjects}>
+                <c-projects-manager></c-projects-manager>
+            </template>
+
+            <template if:true={isBilling}>
+                <c-billing-manager></c-billing-manager>
+            </template>
+        </main>
+    </div>
+</template>

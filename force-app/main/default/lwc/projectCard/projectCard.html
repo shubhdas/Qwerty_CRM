@@ -1,0 +1,16 @@
+<template>
+    <div class="slds-box slds-theme_shade slds-m-vertical_small">
+        <p><strong>👶 I am the Child Component (Project Card)</strong></p>
+        <template if:true={project}>
+            <p>Received Project: <strong>{project.Name}</strong></p>
+            <p>Status: {project.Status__c}</p>
+            
+            <!-- Button to trigger Event -->
+            <lightning-button 
+                label="Notify Parent" 
+                onclick={handleNotify}
+                class="slds-m-top_small">
+            </lightning-button>
+        </template>
+    </div>
+</template>

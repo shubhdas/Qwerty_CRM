@@ -1,0 +1,35 @@
+<template>
+    <lightning-card title="🤖 AI Lead Receptionist" icon-name="standard:bot">
+        <div class="slds-p-around_medium">
+            
+            <!-- INSTRUCTION -->
+            <div class="slds-m-bottom_medium slds-text-color_weak">
+                <p>Paste a call transcript or rough notes below. The AI Agent will extract details and create a Lead automatically.</p>
+            </div>
+
+            <!-- INPUT AREA -->
+            <lightning-textarea 
+                name="transcript" 
+                label="Call Transcript / Notes" 
+                placeholder="e.g., Spoke to Rahul Sharma from TechIndia. He is interested in Chatbots. Email: rahul@techindia.com"
+                value={transcript}
+                onchange={handleInputChange}
+                rows="4">
+            </lightning-textarea>
+
+            <!-- ACTION BUTTON -->
+            <div class="slds-m-top_medium slds-align_absolute-center">
+                <lightning-button 
+                    variant="brand" 
+                    label="✨ Process with AI Agent" 
+                    icon-name="utility:magicwand" 
+                    onclick={handleProcessAI}
+                    is-loading={isLoading}>
+                </lightning-button>
+            </div>
+
+            <!-- RESULT MESSAGE -->
+            <p if:true={aiMessage} class="slds-m-top_medium slds-text-align_center slds-text-color_success"><strong>{aiMessage}</strong></p>
+        </div>
+    </lightning-card>
+</template>
