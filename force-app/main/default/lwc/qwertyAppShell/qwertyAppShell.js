@@ -15,6 +15,7 @@ export default class QwertyAppShell extends LightningElement {
     get isLeads() { return this.active === 'leads'; }
     get isClients() { return this.active === 'clients'; }
     get isCampaigns() { return this.active === 'campaigns'; }
+    get isTasks() { return this.active === 'tasks'; }
     get isProjects() { return this.active === 'projects'; }
     get isBilling() { return this.active === 'billing'; }
 
@@ -22,6 +23,7 @@ export default class QwertyAppShell extends LightningElement {
     get leadsClass() { return this.active === 'leads' ? 'active' : ''; }
     get clientsClass() { return this.active === 'clients' ? 'active' : ''; }
     get campaignsClass() { return this.active === 'campaigns' ? 'active' : ''; }
+    get tasksClass() { return this.active === 'tasks' ? 'active' : ''; }
     get projectsClass() { return this.active === 'projects' ? 'active' : ''; }
     get billingClass() { return this.active === 'billing' ? 'active' : ''; }
 
@@ -36,6 +38,10 @@ export default class QwertyAppShell extends LightningElement {
 
     openCampaigns() {
         this.setActive('campaigns');
+    }
+    
+    openTasks() {
+        this.setActive('tasks');
     }
 
     openProjects() {

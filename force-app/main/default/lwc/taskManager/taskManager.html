@@ -1,0 +1,82 @@
+<template>
+    <lightning-card title="Tasks & Meetings">
+        <!-- HEADER -->
+        <div class="slds-p-around_small slds-border_bottom">
+            <lightning-button
+                label="New Task / Schedule Meeting"
+                variant="brand"
+                onclick={openCreateModal}>
+            </lightning-button>
+        </div>
+
+        <!-- SEARCH -->
+        <div class="slds-p-around_small slds-grid slds-gutters">
+            <div class="slds-col">
+                <lightning-input
+                    type="search"
+                    label="Search Tasks"
+                    placeholder="Search by Subject or Status..."
+                    onchange={handleSearch}>
+                </lightning-input>
+            </div>
+        </div>
+
+        <!-- TABLE -->
+        <lightning-datatable
+            key-field="Id"
+            data={tasks}
+            columns={columns}
+            onrowaction={handleRowAction}
+            hide-checkbox-column>
+        </lightning-datatable>
+
+        <!-- MODAL -->
+        <template if:true={showModal}>
+            <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open" aria-modal="true">
+                <div class="slds-modal__container">
+                    <header class="slds-modal__header">
+                        <h2 class="slds-text-heading_medium">{modalTitle}</h2>
+                    </header>
+
+                    <div class="slds-modal__content slds-p-around_medium">
+                        
+                        <!-- OPTION 1: STANDARD FORM (Default) -->
+                        <!-- Agar aapko simple Task banana hai to ye use karein -->
+                        <lightning-record-edit-form
+                            object-api-name="Task"
+                            record-id={recordId}
+                            onsubmit={handleSubmit}
+                            onsuccess={handleSuccess}
+                            onerror={handleError}> <!-- Error handler added -->
+
+                            <lightning-messages></lightning-messages> <!-- Error messages show karne ke liye -->
+
+                            <lightning-input-field field-name="Subject"></lightning-input-field>
+                            <lightning-input-field field-name="Priority"></lightning-input-field>
+                            <lightning-input-field field-name="Status"></lightning-input-field>
+                            <lightning-input-field field-name="ActivityDate"></lightning-input-field>
+                            <lightning-input-field field-name="WhoId"></lightning-input-field> <!-- Name (Lead/Contact) -->
+                            <lightning-input-field field-name="WhatId"></lightning-input-field> <!-- Related To (Account/Project) -->
+
+                            <div class="slds-m-top_medium slds-grid slds-grid_align-end">
+                                <lightning-button type="submit" variant="brand" label="Save Task"></lightning-button>
+                                <lightning-button label="Cancel" class="slds-m-left_small" onclick={closeModal}></lightning-button>
+                            </div>
+                        </lightning-record-edit-form>
+
+                        <!-- OPTION 2: FLOW (Meeting Scheduler) -->
+                        <!-- Agar aapko Flow chalana hai, to upar wala form comment karein aur niche wala uncomment karein -->
+                        <!-- 
+                        <lightning-flow
+                            flow-api-name="YOUR_FLOW_API_NAME_HERE"
+                            onstatuschange={handleFlowStatusChange}>
+                        </lightning-flow> 
+                        -->
+
+                    </div>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </template>
+    </lightning-card>
+</template>

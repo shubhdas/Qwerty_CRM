@@ -20,6 +20,15 @@ public with sharing class QwertyCRMController {
         }
     }
 
+    @AuraEnabled(cacheable=true)
+    public static List<Task> getTasks() {
+        try {
+            return QwertyCRMService.getTasks();
+        } catch (Exception e) {
+            throw new AuraHandledException(e.getMessage());
+        }
+    }
+
 @AuraEnabled(cacheable=true)
     public static List<Campaign> getCampaigns() {
         try {

@@ -47,40 +47,39 @@
 
                 <div class="slds-modal__content slds-p-around_medium">
                     <!-- === PURANA FORM (COMMENTED OUT) === -->
-                    <!--
-                        <lightning-record-edit-form
-                            object-api-name="Billing__c"
-                            record-id={recordId}
-                            onsuccess={handleSuccess}>
+                    <lightning-record-edit-form
+                        object-api-name="Billing__c"
+                        record-id={recordId}
+                        onsubmit={handleSubmit}
+                        onsuccess={handleSuccess}>
     
-                            <lightning-input-field field-name="Name"></lightning-input-field>
-                            <lightning-input-field field-name="Client__c"></lightning-input-field>
-                            <lightning-input-field field-name="Amount__c"></lightning-input-field>
-                            <lightning-input-field field-name="Status__c"></lightning-input-field>
-                            <lightning-input-field field-name="Billing_Date__c"></lightning-input-field>
+                        <lightning-input-field field-name="Name"></lightning-input-field>
+                        <lightning-input-field field-name="Client__c"></lightning-input-field>
+                        <lightning-input-field field-name="Amount__c"></lightning-input-field>
+                        <lightning-input-field field-name="Status__c"></lightning-input-field>
+                        <lightning-input-field field-name="Billing_Date__c"></lightning-input-field>
     
-                            <div class="slds-m-top_medium slds-grid slds-grid_align-end">
-                                <lightning-button
-                                    type="submit"
-                                    variant="brand"
-                                    label="Save">
-                                </lightning-button>
+                        <div class="slds-m-top_medium slds-grid slds-grid_align-end">
+                            <lightning-button
+                                type="submit"
+                                variant="brand"
+                                label="Save">
+                            </lightning-button>
     
-                                <lightning-button
-                                    label="Cancel"
-                                    class="slds-m-left_small"
-                                    onclick={closeModal}>
-                                </lightning-button>
-                            </div>
-                        </lightning-record-edit-form>
-                    -->
+                            <lightning-button
+                                label="Cancel"
+                                class="slds-m-left_small"
+                                onclick={closeModal}>
+                            </lightning-button>
+                        </div>
+                    </lightning-record-edit-form>
                     
                     <!-- === NEW FLOW COMPONENT === -->
                     <!-- Apna Sahi Flow API Name yahan likhein -->
-                    <lightning-flow
+                    <!-- <lightning-flow
                         flow-api-name="Project_Completion_Automation"
                         onstatuschange={handleFlowStatusChange}>
-                    </lightning-flow>
+                    </lightning-flow> -->
                 </div>
             </div>
         </section>

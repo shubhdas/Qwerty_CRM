@@ -48,6 +48,15 @@ public with sharing class QwertyCRMService {
         ];
     }
 
+    public static List<Task> getTasks() {
+        return [
+            SELECT Id, Subject, Status, Priority, ActivityDate, WhoId, WhatId 
+            FROM Task 
+            ORDER BY ActivityDate DESC 
+            LIMIT 50
+        ];
+    }
+
     /* ---------------- WRITE OPERATIONS & LOGIC ---------------- */
 
     public static void sendEmailToCurrentUser(String subject, String body) {

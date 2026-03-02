@@ -108,6 +108,22 @@ export default class BillingManager extends LightningElement {
         this.showModal = false;
     }
 
+    handleSubmit(event) {
+        event.preventDefault();
+        const fields = event.detail.fields;
+        if (!fields.Name) {
+            this.dispatchEvent(
+                new ShowToastEvent({
+                    title: 'Error',
+                    message: 'Billing Name is mandatory',
+                    variant: 'error'
+                })
+            );
+        } else {
+            this.template.querySelector('lightning-record-edit-form').submit(fields);
+        }
+    }
+
     handleSuccess() {
         this.showModal = false;
         this.dispatchEvent(
@@ -154,7 +170,7 @@ export default class BillingManager extends LightningElement {
                 })
             );
             this.showModal = false; // modal closed 
-            return refreshApex(this.wiredBillingsResult);
+            refreshApex(this.wiredBillingsResult);
         }
     }
 
