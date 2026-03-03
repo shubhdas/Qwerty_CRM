@@ -157,17 +157,17 @@ export default class ProjectsManager extends LightningElement {
     /* ---------------- SEARCH ---------------- */
     handleSearch(event) {
         const key = event.target.value.toLowerCase();
-
+ 
         if (!key) {
             this.projects = this.allProjects;
             return;
         }
-
-        this.projects = this.allProjects.filter(project =>
-            Object.values(project)
-                .join(' ')
-                .toLowerCase()
-                .includes(key)
+ 
+        this.projects = this.allProjects.filter(project => {
+            const name = project.Name ? project.Name.toLowerCase() : '';
+            const status = project.Status__c ? project.Status__c.toLowerCase() : '';
+            return name.includes(key) || status.includes(key);
+        }
         );
     }
 
@@ -330,6 +330,13 @@ export default class ProjectsManager extends LightningElement {
             }
         } catch (error) {
             console.error(error);
+            this.dispatchEvent(
+                new ShowToastEvent({
+                    title: 'ERP Sync Error',
+                    message: 'An unexpected error occurred while trying to sync. Please check the console or contact support.',
+                    variant: 'error'
+                })
+            );
         }
     }
 
@@ -369,8 +376,10 @@ export default class ProjectsManager extends LightningElement {
                 })
             );
             this.showModal = false; // Modal band karein
-            return refreshApex(this.wiredProjectsResult); // Data refresh karein
+            // Fire-and-forget refresh; do not return a value to keep method void
+            refreshApex(this.wiredProjectsResult); // Data refresh karein
         }
+        // No return value expected for event handler
     }
 
     /* ---------------- CHILD EVENT HANDLER ---------------- */
